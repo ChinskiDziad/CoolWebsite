@@ -88,7 +88,9 @@
       font-weight: 800;
       cursor: pointer;
     }
+    .button:disabled { cursor: wait; opacity: .7; }
     .note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .form-status { min-height: 1.5em; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
     footer { min-height: 120px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); border-top: 1px solid var(--line); }
 
     @media (max-width: 760px) {
@@ -112,7 +114,7 @@
         <p class="intro">Fill out the form and your message will be sent to Orbit Studio. We’ll reply to the email address you provide.</p>
       </section>
 
-      <form action="https://formsubmit.co/adamkoryga@outlook.com" method="POST">
+      <form id="contactForm" action="https://formsubmit.co/ajax/adamkoryga@outlook.com" method="POST">
         <input type="hidden" name="_subject" value="New message from the Orbit website">
         <label>
           Your email
@@ -123,6 +125,7 @@
           <textarea name="message" placeholder="What would you like to tell us?" required></textarea>
         </label>
         <button class="button" type="submit">Send message <span>↗</span></button>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
         <p class="note">FormSubmit processes this form to deliver your message to our inbox.</p>
       </form>
     </main>
@@ -135,6 +138,39 @@
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+      formStatus.textContent = 'Sending your message...';
+
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' }
+        });
+        const result = await response.json();
+
+        if (!response.ok || result.success === false || result.success === 'false') {
+          throw new Error(result.message || 'The form service could not accept your message.');
+        }
+
+        contactForm.reset();
+        formStatus.textContent = 'Your message was submitted. If this is the first submission, check your inbox for FormSubmit’s activation email.';
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : 'Unexpected error.';
+        formStatus.textContent = 'Could not send your message: ' + reason + ' Please try again or email adamkoryga@outlook.com directly.';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Send message <span>↗</span>';
+      }
+    });
   </script>
 </body>
 </html>
