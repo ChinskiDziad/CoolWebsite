@@ -219,7 +219,7 @@
       <div class="nav-links">
         <a class="active" href="#top">Home</a>
         <a href="#work">Work</a>
-        <a href="#contact">Contact</a>
+        <a href="contact.html">Contact</a>
         <button class="icon-button" id="themeButton" aria-label="Toggle theme" title="Toggle theme">☼</button>
       </div>
     </nav>
@@ -232,7 +232,7 @@
           <p class="hero-copy">We build bold identities, immersive digital experiences, and memorable brands for people shaping what comes next.</p>
           <div class="actions">
             <a class="button primary" href="#work">Explore work <span>↘</span></a>
-            <a class="button" href="#contact">Start a project</a>
+            <a class="button" href="contact.html">Send a message</a>
           </div>
         </div>
         <div class="orb-wrap reveal" aria-hidden="true">
@@ -264,12 +264,10 @@
           <div class="eyebrow"><i></i> Available for new projects</div>
           <h2 style="margin-top:24px">Let’s make<br><span>something great.</span></h2>
         </div>
-        <form id="contactForm" class="reveal">
-          <input name="name" type="text" placeholder="Your name" aria-label="Your name" required>
-          <input name="email" type="email" placeholder="Email address" aria-label="Email address" required>
-          <textarea name="message" placeholder="Tell us about your project" aria-label="Project details" required></textarea>
-          <button class="button primary" type="submit">Send message <span>↗</span></button>
-        </form>
+        <div class="reveal">
+          <p class="hero-copy">Have a question or a project in mind? Send us a message and we’ll get back to you.</p>
+          <a class="button primary" href="contact.html">Contact us <span>↗</span></a>
+        </div>
       </section>
     </main>
 
@@ -302,13 +300,6 @@
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    document.getElementById('contactForm').addEventListener('submit', event => {
-      event.preventDefault();
-      const button = event.currentTarget.querySelector('button');
-      button.textContent = 'Message sent ✓';
-      event.currentTarget.reset();
-      setTimeout(() => { button.innerHTML = 'Send message <span>↗</span>'; }, 3000);
-    });
   </script>
 </body>
 </html>

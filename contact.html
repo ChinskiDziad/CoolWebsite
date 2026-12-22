@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <title>Contact — Orbit Studio</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --panel: rgba(255, 255, 255, 0.055);
+      --text: #f7f7f8;
+      --muted: #a1a1aa;
+      --line: rgba(255, 255, 255, 0.11);
+      --accent: #b8ff65;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(167, 139, 250, 0.12), transparent 24rem),
+        radial-gradient(circle at 12% 82%, rgba(184, 255, 101, 0.08), transparent 22rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    nav { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.03em; }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--panel);
+    }
+    .brand-mark::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+    .back-link { color: var(--muted); font-size: 14px; }
+    main { min-height: calc(100vh - 202px); display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; padding: 70px 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 999px;
+      padding: 7px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    h1 { margin: 24px 0 18px; font-size: clamp(52px, 7vw, 82px); line-height: .92; letter-spacing: -.07em; }
+    h1 span { color: var(--muted); }
+    .intro { max-width: 430px; color: var(--muted); font-size: 17px; line-height: 1.65; }
+    form { display: grid; gap: 14px; }
+    label { display: grid; gap: 8px; font-size: 14px; }
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      color: var(--text);
+      padding: 16px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 170px; resize: vertical; }
+    .button {
+      min-height: 54px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #11130d;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    footer { min-height: 120px; display: flex; align-items: center; justify-content: space-between; color: var(--muted); border-top: 1px solid var(--line); }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 1180px); }
+      main { min-height: auto; grid-template-columns: 1fr; gap: 38px; padding: 58px 0 70px; }
+      h1 { font-size: clamp(52px, 16vw, 76px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="brand-mark"></span> ORBIT</a>
+      <a class="back-link" href="index.html">← Back to home</a>
+    </nav>
+
+    <main>
+      <section>
+        <div class="eyebrow"><i></i> Get in touch</div>
+        <h1>Let’s talk<span>.</span></h1>
+        <p class="intro">Fill out the form and your message will be sent to Orbit Studio. We’ll reply to the email address you provide.</p>
+      </section>
+
+      <form action="https://formsubmit.co/adamkoryga@outlook.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from the Orbit website">
+        <label>
+          Your email
+          <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label>
+          Your message
+          <textarea name="message" placeholder="What would you like to tell us?" required></textarea>
+        </label>
+        <button class="button" type="submit">Send message <span>↗</span></button>
+        <p class="note">FormSubmit processes this form to deliver your message to our inbox.</p>
+      </form>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Orbit Studio</span>
+      <a href="index.html">Back to home ↑</a>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
