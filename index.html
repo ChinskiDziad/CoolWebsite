@@ -3,151 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f7fb">
-  <title>Shmaloogtech — Technology that moves you forward</title>
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="description" content="Shmaloogtech — thoughtful technology solutions.">
+  <title>Shmaloogtech</title>
   <style>
     :root {
-      --ink: #17233b;
-      --muted: #64718a;
-      --paper: #f5f7fb;
-      --white: #fff;
-      --blue: #5b7cfa;
-      --blue-dark: #405fe0;
-      --cyan: #9ce5f4;
-      --line: #e4e9f1;
-      --night: #111a2d;
+      --ink: #18243a;
+      --muted: #6d7a8d;
+      --blue: #5d7cf5;
+      --ice: #9ed9ed;
+      --paper: #f4f7fb;
+      --line: #dde5ef;
     }
 
     * { box-sizing: border-box; }
+
     html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--paper);
+      background: linear-gradient(135deg, #f8fafc, #edf3fa 55%, #f6f9fc);
       font-family: Inter, "Segoe UI", Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
-    .shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
 
-    .announcement {
-      padding: 10px 20px;
-      color: #eaf0ff;
-      background: var(--night);
-      text-align: center;
-      font-size: 12px;
-      letter-spacing: .15px;
+    .shell {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
     }
-
-    .announcement strong { color: #a9b8ff; }
 
     nav {
       height: 84px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      border-bottom: 1px solid var(--line);
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: -.65px;
+      letter-spacing: -0.5px;
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: var(--blue);
-      position: relative;
-      transform: rotate(-8deg);
-    }
-
-    .brand-mark::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      position: absolute;
-      right: 4px;
-      top: 4px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      background: white;
+      background: var(--ice);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 28px;
       color: var(--muted);
       font-size: 13px;
-      font-weight: 650;
+      font-weight: 700;
     }
 
     .nav-links a:hover { color: var(--ink); }
 
     .nav-cta {
+      min-height: 42px;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 11px 15px;
+      gap: 8px;
+      padding: 0 14px;
       border: 1px solid var(--line);
-      border-radius: 8px;
-      background: var(--white);
+      border-radius: 7px;
+      background: #ffffff;
       font-size: 13px;
-      font-weight: 750;
-      transition: border-color 160ms ease, transform 160ms ease;
+      font-weight: 800;
     }
 
-    .nav-cta:hover {
-      border-color: var(--blue);
-      transform: translateY(-1px);
-    }
-
-    .hero {
-      min-height: 615px;
+    main {
+      position: relative;
+      isolation: isolate;
+      min-height: calc(100vh - 84px);
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 0.82fr;
       align-items: center;
-      gap: 62px;
-      padding: 50px 0 76px;
+      gap: 64px;
+      padding: 64px 0;
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 -120px;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 73% 48%, rgba(158, 217, 237, .42), transparent 38%),
+        linear-gradient(135deg, #f8fafc, #edf3fa 55%, #f6f9fc);
+      background-size: 145% 145%, 100% 100%;
+      background-position: 70% 48%, center;
+      animation: gradient-follow 10s ease-in-out infinite;
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      margin-bottom: 22px;
-      color: var(--blue-dark);
-      font-size: 12px;
+      margin-bottom: 18px;
+      color: var(--blue);
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 1.25px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    .eyebrow::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 3px;
-      background: var(--blue);
-    }
-
     h1 {
-      max-width: 620px;
+      max-width: 650px;
       margin: 0;
-      font-size: clamp(56px, 6.7vw, 82px);
-      line-height: .99;
-      letter-spacing: -5.3px;
+      font-size: clamp(58px, 7vw, 88px);
+      line-height: 0.95;
+      letter-spacing: -5px;
     }
 
     h1 span { color: var(--blue); }
 
     .hero-copy {
-      max-width: 510px;
+      max-width: 520px;
       margin: 24px 0 0;
       color: var(--muted);
       font-size: 17px;
@@ -157,462 +138,192 @@
     .hero-actions {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       margin-top: 30px;
     }
 
     .button {
-      min-height: 49px;
+      min-height: 50px;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
+      gap: 10px;
       padding: 0 18px;
-      border: 1px solid var(--blue);
-      border-radius: 8px;
+      border-radius: 7px;
       background: var(--blue);
-      color: white;
+      color: #ffffff;
       font-size: 13px;
-      font-weight: 750;
-      box-shadow: 0 7px 16px rgba(91,124,250,.2);
-      transition: transform 160ms ease, background 160ms ease;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      background: var(--blue-dark);
+      font-weight: 800;
     }
 
     .text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 750;
-    }
-
-    .text-link span { color: var(--blue-dark); font-size: 18px; }
-
-    .visual {
-      min-height: 450px;
-      position: relative;
-      display: grid;
-      place-items: center;
-      isolation: isolate;
-    }
-
-    .visual-halo {
-      width: 360px;
-      height: 360px;
-      position: absolute;
-      border-radius: 50%;
-      background: linear-gradient(145deg, #e5eaff, #e6f8fc);
-      z-index: -1;
-    }
-
-    .visual-card {
-      width: min(100%, 430px);
-      min-height: 340px;
-      position: relative;
-      display: grid;
-      place-items: center;
-      border: 1px solid rgba(255,255,255,.85);
-      border-radius: 22px;
-      background: rgba(255,255,255,.7);
-      box-shadow: 0 28px 75px rgba(43, 62, 107, .13);
-      backdrop-filter: blur(12px);
-    }
-
-    .visual-label {
-      position: absolute;
-      left: 22px;
-      top: 20px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       color: var(--muted);
-      font-size: 10px;
+      font-size: 13px;
       font-weight: 800;
-      letter-spacing: 1.1px;
-      text-transform: uppercase;
     }
 
-    .visual-label::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #64c99b;
+    .character-wrap {
+      min-height: 440px;
+      display: grid;
+      place-items: center;
     }
 
-    .gloop {
-      width: 210px;
-      height: 210px;
+    .blob {
+      width: 260px;
+      height: 260px;
       position: relative;
       border-radius: 50%;
-      background:
-        radial-gradient(circle at 34% 25%, rgba(255,255,255,.72) 0 5%, transparent 6%),
-        var(--cyan);
-      box-shadow:
-        inset -14px -17px 24px rgba(37, 143, 176, .13),
-        0 20px 36px rgba(67, 159, 190, .18);
-      animation: bob 5s ease-in-out infinite;
-    }
-
-    .eyes {
-      display: flex;
-      gap: 9px;
-      position: absolute;
-      left: 50%;
-      top: 70px;
-      transform: translateX(-50%);
+      background: var(--ice);
+      box-shadow: 0 24px 48px rgba(78, 137, 158, 0.12);
+      animation: blob-wobble 10s ease-in-out infinite;
     }
 
     .eye {
-      width: 30px;
-      height: 30px;
-      position: relative;
+      width: 50px;
+      height: 50px;
+      position: absolute;
+      top: 82px;
       border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 3px 8px rgba(23,35,59,.12);
+      background: #ffffff;
+      box-shadow: 0 4px 10px rgba(45, 76, 94, 0.09);
     }
+
+    .eye.left { left: 62px; }
+    .eye.right { right: 62px; }
 
     .pupil {
-      width: 9px;
-      height: 9px;
+      width: 18px;
+      height: 18px;
       position: absolute;
-      left: 15px;
-      top: 15px;
+      left: 16px;
+      top: 16px;
       border-radius: 50%;
       background: var(--ink);
-      animation: glance 6s ease-in-out infinite;
+      animation: look-around 8s ease-in-out infinite;
     }
 
-    .float-chip {
-      position: absolute;
-      padding: 12px 15px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: white;
-      box-shadow: 0 12px 30px rgba(43,62,107,.1);
-      font-size: 11px;
-      font-weight: 750;
+    .eye.right .pupil { animation-delay: -1.2s; }
+
+    @keyframes blob-wobble {
+      0%, 100% { border-radius: 50%; transform: translateY(0); }
+      25% { border-radius: 42% 58% 47% 53% / 54% 42% 58% 46%; transform: translateY(-7px); }
+      50% { border-radius: 57% 43% 41% 59% / 43% 57% 43% 57%; transform: translateY(1px); }
+      75% { border-radius: 44% 56% 59% 41% / 56% 44% 56% 44%; transform: translateY(5px); }
     }
 
-    .float-chip.one { right: -14px; top: 74px; }
-    .float-chip.two { left: -20px; bottom: 76px; }
-    .chip-dot {
-      width: 7px;
-      height: 7px;
-      display: inline-block;
-      margin-right: 6px;
-      border-radius: 50%;
-      background: var(--blue);
+    @keyframes gradient-follow {
+      0%, 100% { background-position: 70% 48%, center; }
+      25% { background-position: 73% 44%, center; }
+      50% { background-position: 76% 49%, center; }
+      75% { background-position: 72% 53%, center; }
     }
 
-    @keyframes bob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
+    @keyframes look-around {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 2px); }
+      42% { transform: translate(-4px, -4px); }
+      64% { transform: translate(5px, -3px); }
+      84% { transform: translate(5px, 3px); }
     }
 
-    @keyframes glance {
-      0%, 20%, 100% { transform: translate(0, 0); }
-      35%, 48% { transform: translate(-6px, 1px); }
-      63%, 78% { transform: translate(4px, -1px); }
-    }
-
-    .proof-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 24px 28px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--white);
-    }
-
-    .proof-intro {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.5;
-    }
-
-    .proof-point {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 750;
-      white-space: nowrap;
-    }
-
-    .proof-icon {
-      width: 32px;
-      height: 32px;
-      display: grid;
-      place-items: center;
-      border-radius: 9px;
-      background: #eef1ff;
-      color: var(--blue-dark);
-      font-size: 15px;
-    }
-
-    .services {
-      padding: 112px 0 120px;
-    }
-
-    .section-top {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 30px;
-      margin-bottom: 34px;
-    }
-
-    .section-top h2 {
-      max-width: 540px;
-      margin: 0;
-      font-size: clamp(40px, 5vw, 60px);
-      line-height: 1;
-      letter-spacing: -3.4px;
-    }
-
-    .section-top p {
-      max-width: 390px;
-      margin: 0 0 4px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.65;
-    }
-
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .service-card {
-      min-height: 248px;
-      display: flex;
-      flex-direction: column;
-      align-items: start;
-      padding: 25px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--white);
-      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
-    }
-
-    .service-card:hover {
-      transform: translateY(-4px);
-      border-color: #cbd4ff;
-      box-shadow: 0 16px 35px rgba(43,62,107,.08);
-    }
-
-    .service-icon {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      margin-bottom: auto;
-      border-radius: 11px;
-      background: #eef1ff;
-      color: var(--blue-dark);
-      font-size: 18px;
-    }
-
-    .service-card h3 {
-      margin: 28px 0 8px;
-      font-size: 20px;
-      letter-spacing: -.6px;
-    }
-
-    .service-card p {
-      max-width: 290px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .closing {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 32px;
-      margin-bottom: 84px;
-      padding: 38px 42px;
-      border-radius: 16px;
-      background:
-        radial-gradient(circle at 90% 15%, rgba(120,147,255,.25), transparent 18rem),
-        var(--night);
-      color: white;
-    }
-
-    .closing h2 {
-      margin: 0;
-      font-size: clamp(28px, 4vw, 42px);
-      letter-spacing: -2px;
-    }
-
-    .closing p {
-      margin: 10px 0 0;
-      color: #aeb9cd;
-      font-size: 14px;
-    }
-
-    .closing .button { white-space: nowrap; }
-
-    footer {
-      min-height: 82px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    @media (max-width: 850px) {
-      .shell { width: min(100% - 32px, 1160px); }
-      .nav-links { gap: 18px; }
-      .nav-links a:last-child { display: none; }
-      .hero {
-        min-height: auto;
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 58px 0 50px;
-      }
-      h1 { font-size: clamp(54px, 12vw, 76px); letter-spacing: -4px; }
-      .visual { min-height: 400px; }
-      .proof-strip { flex-wrap: wrap; }
-      .proof-intro { width: 100%; }
-      .service-grid { grid-template-columns: 1fr; }
-      .service-card { min-height: 220px; }
-      .closing { grid-template-columns: 1fr; padding: 30px; }
-      .closing .button { justify-self: start; }
-    }
-
-    @media (max-width: 540px) {
-      .announcement { font-size: 11px; }
-      nav { height: 72px; }
+    @media (max-width: 800px) {
+      .shell { width: min(100% - 32px, 1120px); }
       .nav-links { display: none; }
-      .nav-cta { padding: 10px 12px; }
-      .hero-actions { align-items: start; flex-direction: column; gap: 16px; }
-      .visual { min-height: 345px; }
-      .visual-card { min-height: 290px; }
-      .visual-halo { width: 270px; height: 270px; }
-      .gloop { width: 180px; height: 180px; }
-      .eyes { top: 60px; }
-      .eye { width: 27px; height: 27px; }
-      .pupil { width: 8px; height: 8px; left: 13px; top: 13px; }
-      .float-chip.one { right: -5px; top: 52px; }
-      .float-chip.two { left: -4px; bottom: 47px; }
-      .proof-point { font-size: 12px; }
-      .section-top { align-items: start; flex-direction: column; }
-      .services { padding: 82px 0; }
-      .closing { margin-bottom: 56px; }
+
+      main {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 52px 0 36px;
+      }
+
+      h1 {
+        font-size: clamp(52px, 14vw, 72px);
+        letter-spacing: -4px;
+      }
+
+      .character-wrap {
+        min-height: 320px;
+      }
+
+      .blob {
+        width: 220px;
+        height: 220px;
+      }
+
+      .eye {
+        width: 44px;
+        height: 44px;
+        top: 68px;
+      }
+
+      .eye.left { left: 52px; }
+      .eye.right { right: 52px; }
+
+      .pupil {
+        width: 16px;
+        height: 16px;
+        left: 14px;
+        top: 14px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      nav { height: 72px; }
+      .nav-cta { min-height: 38px; }
+
+      main {
+        min-height: calc(100vh - 72px);
+        padding-top: 40px;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .hero-copy { font-size: 15px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="announcement"><strong>Shmaloogtech</strong> — Practical technology for ambitious ideas</div>
   <div class="shell">
     <nav aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Shmaloogtech home">
+      <a class="brand" href="#" aria-label="Shmaloogtech home">
         <span class="brand-mark" aria-hidden="true"></span>
         Shmaloogtech
       </a>
       <div class="nav-links">
-        <a href="#services">What we do</a>
-        <a href="#approach">Our approach</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
       </div>
-      <a class="nav-cta" href="#services">Explore services <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="mailto:hello@shmaloogtech.com">Let's talk <span aria-hidden="true">↗</span></a>
     </nav>
 
-    <main id="top">
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Software · Systems · Solutions</div>
-          <h1>Make technology work <span>for you.</span></h1>
-          <p class="hero-copy">We turn complex challenges into dependable digital products, modern platforms, and smarter ways of working.</p>
-          <div class="hero-actions">
-            <a class="button" href="#services">See what we do <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="#approach">How we work <span aria-hidden="true">↘</span></a>
-          </div>
-        </div>
-
-        <div class="visual" aria-label="Shmaloogtech's light blue circular gloop mascot">
-          <div class="visual-halo"></div>
-          <div class="visual-card">
-            <span class="visual-label">Technology, thoughtfully built</span>
-            <div class="gloop" aria-hidden="true">
-              <div class="eyes">
-                <span class="eye"><span class="pupil"></span></span>
-                <span class="eye"><span class="pupil"></span></span>
-              </div>
-            </div>
-          </div>
-          <div class="float-chip one"><span class="chip-dot"></span>Reliable by design</div>
-          <div class="float-chip two"><span class="chip-dot"></span>Built for people</div>
+    <main>
+      <section>
+        <div class="eyebrow">Software · Systems · Solutions</div>
+        <h1>Technology that works <span>for you.</span></h1>
+        <p class="hero-copy">We build dependable digital products and modern technology solutions.</p>
+        <div class="hero-actions">
+          <a class="button" href="#services">Explore services <span aria-hidden="true">→</span></a>
+          <a class="text-link" href="mailto:hello@shmaloogtech.com">Get in touch</a>
         </div>
       </section>
 
-      <section class="proof-strip" id="approach" aria-label="Our approach">
-        <div class="proof-intro">A clear, practical approach<br>from first idea to launch.</div>
-        <div class="proof-point"><span class="proof-icon" aria-hidden="true">⌘</span>Thoughtful engineering</div>
-        <div class="proof-point"><span class="proof-icon" aria-hidden="true">◈</span>Human-centred design</div>
-        <div class="proof-point"><span class="proof-icon" aria-hidden="true">↗</span>Ready to grow</div>
-      </section>
-
-      <section class="services" id="services">
-        <div class="section-top">
-          <h2>Technology that makes a difference.</h2>
-          <p>From a new digital product to better-connected systems, we help bring the right ideas to life.</p>
+      <div class="character-wrap" aria-label="Light blue blob character with googly eyes">
+        <div class="blob" aria-hidden="true">
+          <span class="eye left"><span class="pupil"></span></span>
+          <span class="eye right"><span class="pupil"></span></span>
         </div>
-        <div class="service-grid">
-          <article class="service-card">
-            <span class="service-icon" aria-hidden="true">⌘</span>
-            <h3>Digital products</h3>
-            <p>Useful, intuitive web experiences shaped around the people who use them.</p>
-          </article>
-          <article class="service-card">
-            <span class="service-icon" aria-hidden="true">▦</span>
-            <h3>Modern platforms</h3>
-            <p>Robust foundations that keep your tools, data, and teams moving together.</p>
-          </article>
-          <article class="service-card">
-            <span class="service-icon" aria-hidden="true">⤴</span>
-            <h3>Smarter workflows</h3>
-            <p>Practical automation that removes friction from everyday work.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="closing">
-        <div>
-          <h2>Good technology starts with a clear idea.</h2>
-          <p>Explore the capabilities and find a better way forward.</p>
-        </div>
-        <a class="button" href="#services">Discover Shmaloogtech <span aria-hidden="true">→</span></a>
-      </section>
+      </div>
     </main>
   </div>
-
-  <footer class="shell">
-    <span>© <span id="year"></span> Shmaloogtech</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>
